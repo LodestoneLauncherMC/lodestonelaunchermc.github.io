@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lodestone Launcher — the Minecraft launcher that does more</title>
+  <meta name="description" content="A free Minecraft launcher for Windows. One-click mods and shaders, undo for every change, world maps, instant replay and your real stats. Java and Bedrock.">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lodestone Launcher">
+  <meta property="og:description" content="The Minecraft launcher that does more. Free for Windows.">
+  <meta property="og:image" content="/img/play.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34">LODESTONE</a>
+      <nav class="nav-links" aria-label="Sections"><a href="#features">Features</a><a href="#compare">Compare</a><a href="#tour">Tour</a><a href="/changelog">Changelog</a><a href="#faq">FAQ</a></nav>
+      <a class="btn btn-green btn-sm" href="/download" data-download>Download</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <span class="hero-badge"><b>NEW</b> <span>Version <span data-version>1.0</span> is out<span class="badge-more">: instant replay, world maps &amp; more</span></span></span>
+        <h1>The Minecraft launcher that does <em>more</em>.</h1>
+        <p class="lede">Mods and shaders in one click. Undo any change. Maps of your worlds, instant replays and your real stats. Everything the official launcher does, and a lot it doesn't.</p>
+        <div class="hero-cta">
+          <a class="btn btn-green btn-lg" href="/download" data-download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download for Windows</a>
+          <a class="btn btn-ghost btn-lg" href="#features">See what it does</a>
+        </div>
+        <p class="hero-meta"><span>Free</span><span>Windows 10 &amp; 11</span><span data-size>117 MB</span></p>
+      </div>
+
+      <div class="stage">
+        <div class="chip c1"><i>✓</i><div><b>Sodium installed</b><small>The right version for 26.3</small></div></div>
+        <div class="chip c2"><i>⟲</i><div><b>Replay saved</b><small>Last 60 seconds, game sound only</small></div></div>
+        <div class="chip c3"><i>↶</i><div><b>Back to how it was</b><small>Undid 4 changes to your mods</small></div></div>
+        <div class="app-window tilt" id="heroShot"><img src="/img/play.jpg" alt="Lodestone Launcher showing the Play page" width="1200" height="520"></div>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="Works with">
+      <div class="label">Works with</div>
+      <div class="marquee" aria-hidden="true">
+        <span>Fabric</span><span>Quilt</span><span>NeoForge</span><span>Forge</span><span>Modrinth</span><span>Iris Shaders</span><span>Vanilla Tweaks</span><span>Bedrock Edition</span><span>Prism Launcher</span><span>CurseForge packs</span>
+        <span>Fabric</span><span>Quilt</span><span>NeoForge</span><span>Forge</span><span>Modrinth</span><span>Iris Shaders</span><span>Vanilla Tweaks</span><span>Bedrock Edition</span><span>Prism Launcher</span><span>CurseForge packs</span>
+      </div>
+    </div>
+
+    <!-- ============ FEATURE ROWS ============ -->
+    <section class="sec" id="features">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="eyebrow">Features</div>
+          <h2>Spend your time playing,<br>not fixing.</h2>
+          <p class="sub">The fiddly parts of Minecraft, handled: picking mod versions, recovering from a bad update, figuring out why the game crashed.</p>
+        </div>
+
+        <div class="rows">
+          <div class="row reveal">
+            <div class="row-text">
+              <div class="eyebrow">Mods &amp; shaders</div>
+              <h2>Every mod on Modrinth, the right version, first time.</h2>
+              <p>Search, click Install, done. Lodestone picks the file that matches your Minecraft version and loader, and shows you what comes with it before anything downloads.</p>
+              <ul class="ticks">
+                <li>Required libraries added automatically</li>
+                <li>Warns about mods that don't work together</li>
+                <li>Iris shaders on and off with one click</li>
+                <li>"Update all" moves every mod to a new Minecraft version</li>
+              </ul>
+            </div>
+            <div class="shot"><div class="frame"><img src="/img/ui-preview.png" alt="Install preview showing a mod, its requirement and an optional companion" width="1127" height="381" loading="lazy"></div></div>
+          </div>
+
+          <div class="row flip reveal">
+            <div class="row-text">
+              <div class="eyebrow">History &amp; undo</div>
+              <h2>Broke something? Go back to how it was.</h2>
+              <p>Before every change, and every time you hit Play, Lodestone quietly saves your mods, packs, shaders and configs. See exactly what changed, and undo it in one click. Even the undo can be undone.</p>
+              <ul class="ticks">
+                <li>Takes almost no space: unchanged files are stored once</li>
+                <li>Mod profiles: switch between PvP, building, shaders…</li>
+                <li>Worlds are backed up before every update</li>
+              </ul>
+            </div>
+            <div class="shot" style="--glow: rgb(255 181 71 / .22)"><div class="frame"><img src="/img/ui-history.png" alt="History showing added mods, a turned-off pack and a changed config" width="1127" height="474" loading="lazy"></div></div>
+          </div>
+
+          <div class="row reveal">
+            <div class="row-text">
+              <div class="eyebrow">Crash helper</div>
+              <h2>Crashes explained in plain words, with the fix.</h2>
+              <p>When the game crashes, you get what actually went wrong and a button that fixes it: update a mod, switch one off, give the game more memory, use the right Java. No log reading required.</p>
+              <ul class="ticks">
+                <li>Recognises mod conflicts, missing mods, memory and driver problems</li>
+                <li>"Share log" uploads a link for whoever's helping you, with your name and sign-in removed</li>
+                <li>Repair re-checks every game file</li>
+              </ul>
+            </div>
+            <div class="shot" style="--glow: rgb(255 92 122 / .2)"><div class="frame"><img src="/img/ui-crash.png" alt="Crash helper explaining a Sodium and Iris version mismatch" width="638" height="302" loading="lazy"></div></div>
+          </div>
+
+          <div class="row flip reveal">
+            <div class="row-text">
+              <div class="eyebrow">Worlds</div>
+              <h2>See your worlds from above.</h2>
+              <p>A real top-down map of any world, drawn straight from its files: where you are, where spawn is, and the seed with a link to every biome and structure.</p>
+              <ul class="ticks">
+                <li>Export and import worlds as a .zip, or drag them in</li>
+                <li>Backups can go to OneDrive, safe if your PC breaks</li>
+                <li>Copy worlds between installations</li>
+              </ul>
+            </div>
+            <div class="shot square" style="--glow: rgb(76 201 240 / .25)"><div class="frame"><img src="/img/ui-map.png" alt="Top-down map of a Minecraft world" width="470" height="470" loading="lazy"></div><div class="tag"><b>528 × 528</b> blocks around you</div></div>
+          </div>
+
+          <div class="row reveal">
+            <div class="row-text">
+              <div class="eyebrow">Statistics</div>
+              <h2>Your real stats, from every world.</h2>
+              <p>Minecraft keeps stats per world. Lodestone adds them all up, finds worlds from other launchers and folders, counts copies only once, and includes your time on servers.</p>
+              <ul class="ticks">
+                <li>Playtime, blocks mined, mobs, distance, deaths</li>
+                <li>Your top worlds and servers by time</li>
+              </ul>
+            </div>
+            <div class="shot"><div class="frame"><img src="/img/ui-stats.png" alt="Statistics tiles: playtime, servers, blocks mined, mobs, deaths, distance" width="894" height="348" loading="lazy"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENTO ============ -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="eyebrow">And a lot more</div>
+          <h2>All the little things, done right.</h2>
+        </div>
+        <div class="bento">
+          <article class="card span-4 wide-m reveal">
+            <div class="ic">⟲</div>
+            <h3>Instant replay</h3>
+            <p>Something amazing just happened? Press the shortcut and the last minute is saved, with only the game's sound. Trim it, or export it vertical for Shorts, TikTok and Reels.</p>
+            <div class="replay" aria-hidden="true"><i></i></div>
+          </article>
+          <article class="card span-2 reveal">
+            <div class="ic">●</div>
+            <h3>Record up to 4K60</h3>
+            <p>Records only the Minecraft window, never your notifications, using your graphics card so you keep your frame rate.</p>
+          </article>
+          <article class="card media span-3 wide-m reveal">
+            <div class="txt"><h3>3D skin painter</h3><p>Paint right on the model with brush sizes. Hide arms and legs to reach the insides. Then put it on your account.</p></div>
+            <img class="flush" src="/img/ui-skin.png" alt="Skin painter with a 3D character" width="484" height="557" loading="lazy" style="max-height:300px;object-fit:cover;object-position:top">
+          </article>
+          <article class="card media span-3 wide-m reveal">
+            <div class="txt"><h3>Find anything with Ctrl&nbsp;K</h3><p>Jump to any installation, world, page or action from the keyboard.</p></div>
+            <img class="flush" src="/img/ui-search.png" alt="Search palette" width="638" height="482" loading="lazy" style="max-height:300px;object-fit:cover;object-position:top left">
+          </article>
+          <article class="card span-2 reveal">
+            <div class="ic">◍</div>
+            <h3>Servers</h3>
+            <p>Live player counts, one-click join, and a notification when your friend's Aternos server comes online.</p>
+          </article>
+          <article class="card span-2 reveal">
+            <div class="ic">⬆</div>
+            <h3>Always up to date</h3>
+            <p>New Minecraft releases appear by themselves. Lodestone updates itself too.</p>
+          </article>
+          <article class="card span-2 reveal">
+            <div class="ic">⤓</div>
+            <h3>Bring everything</h3>
+            <p>Imports from the official launcher, Prism, MultiMC, CurseForge, the Modrinth app and ATLauncher. Nothing gets moved.</p>
+          </article>
+          <article class="card span-3 wide-m reveal">
+            <div class="ic">❖</div>
+            <h3>Vanilla Tweaks, built in</h3>
+            <p>Pick resource packs, data packs and crafting tweaks, and they stay updated with every new game version.</p>
+            <div class="pills"><span>Better Leaves</span><span>Dark UI</span><span>Coordinates HUD</span><span>Double Shulker Shells</span><span>Graves</span></div>
+          </article>
+          <article class="card span-3 wide-m reveal">
+            <div class="ic">◐</div>
+            <h3>Yours to style</h3>
+            <p>Dark or light, eight accent colours, high contrast and reduced motion. Fully usable from the keyboard.</p>
+            <div class="swatches" aria-hidden="true"><i style="background:#3ddc84"></i><i style="background:#4c9dff"></i><i style="background:#a87bff"></i><i style="background:#ff8a3d"></i><i style="background:#ff5fa2"></i><i style="background:#ff5555"></i><i style="background:#ffd23d"></i><i style="background:#3ad7d0"></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="sec" id="compare">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="eyebrow">Compare</div>
+          <h2>Everything you already have,<br>plus everything you wished for.</h2>
+          <p class="sub">Lodestone plays the same game with the same account. It just does more around it.</p>
+        </div>
+        <div class="compare reveal">
+          <table>
+            <thead><tr><th>&nbsp;</th><th>Official launcher</th><th class="us">Lodestone</th></tr></thead>
+            <tbody>
+              <tr><td>Java &amp; Bedrock, any version</td><td><span class="yes">✓</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Installations, skins, patch notes</td><td><span class="yes">✓</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Fabric, Quilt, NeoForge &amp; Forge set up for you</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Install mods, packs &amp; shaders in one click</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>History &amp; undo for every change</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Crash helper with one-click fixes</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>World maps, backups &amp; export</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Recording &amp; instant replay</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Statistics across all worlds &amp; servers</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>3D skin painter</td><td><span class="no">–</span></td><td class="us"><span class="yes">✓</span></td></tr>
+              <tr><td>Free</td><td><span class="yes">✓</span></td><td class="us"><span class="yes">✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOUR ============ -->
+    <section class="sec" id="tour">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="eyebrow">Tour</div>
+          <h2>Take a look around.</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Screens">
+          <button role="tab" aria-selected="true" data-shot="mods">Mods</button>
+          <button role="tab" aria-selected="false" data-shot="installs">Installations</button>
+          <button role="tab" aria-selected="false" data-shot="map">World maps</button>
+          <button role="tab" aria-selected="false" data-shot="stats">Statistics</button>
+          <button role="tab" aria-selected="false" data-shot="servers">Servers</button>
+          <button role="tab" aria-selected="false" data-shot="skins">Skins</button>
+          <button role="tab" aria-selected="false" data-shot="light">Light theme</button>
+        </div>
+        <div class="tour-shot reveal"><div class="app-window"><img id="tourShot" src="/img/mods.jpg" alt="Lodestone Launcher: Modrinth page" width="1200" height="760" loading="lazy"></div></div>
+        <p class="tour-cap" id="tourCaption">Every mod, resource pack and shader on Modrinth, installed straight into the installation you pick.</p>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="sec" id="download">
+      <div class="wrap">
+        <div class="dl-card reveal">
+          <img class="block" src="/img/logo.png" alt="" aria-hidden="true">
+          <div>
+            <div class="eyebrow">Download</div>
+            <h2>Get Lodestone.<br>It's free.</h2>
+            <p class="sub" style="font-size:17px">Sign in with the Microsoft account you play Minecraft with. Your installations from other launchers show up automatically.</p>
+            <div style="margin-top:28px"><a class="btn btn-green btn-lg" href="/download" data-download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download for Windows</a></div>
+            <div class="req"><span data-version-line>Version 1.0</span><span>Windows 10 or 11, 64-bit</span><span>You need to own Minecraft</span></div>
+          </div>
+          <ol class="steps">
+            <li><div><b>Run the installer</b><small>Lodestone-Launcher-Setup.exe from your Downloads.</small></div></li>
+            <li><div><b>Windows says "unknown publisher"?</b><small>Click <b style="display:inline">More info</b>, then <b style="display:inline">Run anyway</b>. That's normal for a new app.</small></div></li>
+            <li><div><b>Sign in &amp; play</b><small>A quick setup brings in your worlds and settings.</small></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <div class="center reveal"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
+        <div class="faq reveal">
+          <details><summary>Is it really free?</summary><p>Yes. No ads, no subscription, no account of its own. You do need to own Minecraft, and you sign in with the same Microsoft account.</p></details>
+          <details><summary>Is it safe to sign in?</summary><p>You sign in on Microsoft's own page, so Lodestone never sees your password. Your sign-in is stored encrypted on your PC and only used to start the game.</p></details>
+          <details><summary>Will it mess with my worlds or the official launcher?</summary><p>No. Imported installations keep using their own folders, worlds are backed up before anything risky, and you can keep using the official launcher alongside it.</p></details>
+          <details><summary>Why does Windows warn about an unknown publisher?</summary><p>New apps without a paid code-signing certificate get this warning until enough people have installed them. Click More info, then Run anyway.</p></details>
+          <details><summary>Does it collect any data?</summary><p>No analytics, no tracking. It only talks to the services it needs: Microsoft and Mojang, Modrinth, Vanilla Tweaks and GitHub. See the <a href="/privacy">privacy page</a>.</p></details>
+          <details><summary>Mac or Linux?</summary><p>Windows only for now.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <img class="cube" src="/img/logo.png" alt="" width="112" height="112">
+        <h2>Ready when you are.</h2>
+        <p class="sub" style="margin:0 auto 34px">Download Lodestone and pick up where you left off.</p>
+        <a class="btn btn-green btn-lg" href="/download" data-download>Download for Windows</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <a class="brand" href="/"><img src="/img/logo.png" alt="" width="34" height="34">LODESTONE</a>
+        <nav aria-label="Footer"><a href="/download">Download</a><a href="/changelog">Changelog</a><a href="/privacy">Privacy</a><a href="https://github.com/ZeroBitBinary/lodestone-launcher">GitHub</a></nav>
+      </div>
+      <p class="legal">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang AB. Screenshots show Minecraft, © Mojang AB.</p>
+    </div>
+  </footer>
+</body>
+</html>

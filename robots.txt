@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lodestonelaunchermc.github.io/sitemap.xml
