@@ -19,14 +19,30 @@ if (hero) requestAnimationFrame(() => setTimeout(() => hero.classList.add('in'),
 /* Latest release: version, size, date, notes. */
 const fmtDate = d => new Date(d).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 const releases = fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`).then(r => (r.ok ? r.json() : [])).catch(() => []);
+const isAndroid = r => String(r.tag_name).startsWith('android-');
+const APK = 'Lodestone-Android.apk';
+// Android builds are published as releases of the website's own repository.
+const ANDROID_REPO = 'LodestoneLauncherMC/lodestonelaunchermc.github.io';
+const androidReleases = fetch(`https://api.github.com/repos/${ANDROID_REPO}/releases?per_page=20`).then(r => (r.ok ? r.json() : [])).catch(() => []);
 releases.then(list => {
-  const r = list.find(x => !x.draft && !x.prerelease); if (!r) return;
+  const r = list.find(x => !x.draft && !x.prerelease && !isAndroid(x)); if (!r) return;
   const v = String(r.tag_name).replace(/^v/, '');
   const exe = (r.assets || []).find(a => a.name === ASSET);
   const mb = exe ? `${Math.round(exe.size / 1048576)} MB` : null;
   document.querySelectorAll('[data-version]').forEach(e => (e.textContent = v));
   if (mb) document.querySelectorAll('[data-size]').forEach(e => (e.textContent = mb));
   document.querySelectorAll('[data-version-line]').forEach(e => (e.textContent = `Version ${v}${mb ? ` · ${mb}` : ''} · ${fmtDate(r.published_at)}`));
+});
+
+/* Android: newest Android release (they're marked as pre-releases while in beta). */
+androidReleases.then(list => {
+  const r = list.find(x => !x.draft && isAndroid(x)); if (!r) return;
+  const v = String(r.tag_name).replace(/^android-v?/, '');
+  const apk = (r.assets || []).find(a => a.name === APK);
+  const src = (r.assets || []).find(a => /source\.zip$/.test(a.name));
+  if (apk) document.querySelectorAll('[data-android-apk]').forEach(a => (a.href = apk.browser_download_url));
+  if (src) document.querySelectorAll('[data-android-source]').forEach(a => (a.href = src.browser_download_url));
+  document.querySelectorAll('[data-android-line]').forEach(e => (e.textContent = `Beta ${v}${apk ? ` · ${Math.round(apk.size / 1048576)} MB` : ''} · ${fmtDate(r.published_at)}`));
 });
 
 /* Download page: start the download straight away. */
@@ -38,14 +54,21 @@ document.querySelectorAll('[data-releases]').forEach(a => (a.href = RELEASES));
 
 /* Changelog page. */
 const cl = document.getElementById('changelog');
-if (cl) releases.then(list => {
+if (cl) Promise.all([releases, androidReleases]).then(([win, and]) => {
+  const list = [...win, ...and.filter(isAndroid)].sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const shown = list.filter(x => !x.draft);
-  cl.innerHTML = shown.length ? shown.map((r, i) => `<article class="release">
-      <header><h3>Lodestone ${esc(String(r.tag_name).replace(/^v/, ''))}${i === 0 ? '<span class="latest">LATEST</span>' : ''}</h3><time datetime="${esc(r.published_at)}">${fmtDate(r.published_at)}</time></header>
+  const newestWin = shown.find(x => !x.prerelease && !isAndroid(x)), newestAnd = shown.find(isAndroid);
+  cl.innerHTML = shown.length ? shown.map(r => {
+    const and = isAndroid(r), v = esc(String(r.tag_name).replace(and ? /^android-v?/ : /^v/, ''));
+    const tag = r === newestWin || r === newestAnd ? '<span class="latest">LATEST</span>' : '';
+    const file = and ? APK : ASSET;
+    return `<article class="release">
+      <header><h3>${and ? 'Lodestone for Android' : 'Lodestone'} ${v}${and && r.prerelease ? ' (beta)' : ''}${tag}</h3><time datetime="${esc(r.published_at)}">${fmtDate(r.published_at)}</time></header>
       <div class="body">${esc(r.body || 'No notes for this release.')}</div>
-      <div class="assets">${(r.assets || []).filter(a => a.name === ASSET).map(a => `<a class="btn btn-green btn-sm" href="${esc(a.browser_download_url)}">Download ${esc(String(r.tag_name).replace(/^v/, ''))} · ${Math.round(a.size / 1048576)} MB</a>`).join('')}<a class="btn btn-ghost btn-sm" href="${esc(r.html_url)}">On GitHub</a></div>
-    </article>`).join('') : `<p class="sub">Couldn't load the releases right now. See them on <a href="${RELEASES}">GitHub</a>.</p>`;
+      <div class="assets">${(r.assets || []).filter(a => a.name === file).map(a => `<a class="btn btn-green btn-sm" href="${esc(a.browser_download_url)}">Download ${and ? 'APK ' : ''}${v} · ${Math.round(a.size / 1048576)} MB</a>`).join('')}<a class="btn btn-ghost btn-sm" href="${esc(r.html_url)}">On GitHub</a></div>
+    </article>`;
+  }).join('') : `<p class="sub">Couldn't load the releases right now. See them on <a href="${RELEASES}">GitHub</a>.</p>`;
 });
 
 /* Screenshot tour. */
